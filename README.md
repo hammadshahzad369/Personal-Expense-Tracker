@@ -31,7 +31,7 @@ A full-stack web app for recording income and expenses and seeing your balance a
 │   └── src/
 │       ├── config/        MongoDB connection
 │       ├── controllers/   Logic for each endpoint
-│       ├── middleware/    Id check and error handling
+│       ├── middleware/    Id check, security and error handling
 │       ├── models/        Mongoose schema
 │       ├── routes/        API routes
 │       └── utils/         Request validation
@@ -44,7 +44,7 @@ A full-stack web app for recording income and expenses and seeing your balance a
 
 ## Getting started
 
-You need [Node.js](https://nodejs.org/) (a current LTS version), npm and a MongoDB Atlas connection string.
+You need [Node.js](https://nodejs.org/) 22 or newer, npm and a MongoDB Atlas connection string.
 
 ### 1. Clone the repository
 
@@ -92,6 +92,8 @@ npm run dev
 ```
 
 Open the address that Vite prints in the terminal. Never commit `.env` files, because they hold private values.
+
+If you host the backend at a different address, change it in the `Content-Security-Policy` line of `frontend/vercel.json` too. Browsers block requests to any address not listed there.
 
 ## API endpoints
 
