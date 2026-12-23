@@ -4,13 +4,12 @@ import {
   deleteTransaction,
   getTransactions,
   updateTransaction,
-} from './api/transactions.js'
-import FilterBar from './components/FilterBar.jsx'
-import Header from './components/Header.jsx'
-import StatusMessage from './components/StatusMessage.jsx'
-import SummaryCards from './components/SummaryCards.jsx'
-import TransactionForm from './components/TransactionForm.jsx'
-import TransactionList from './components/TransactionList.jsx'
+} from '../api/transactions.js'
+import FilterBar from './FilterBar.jsx'
+import StatusMessage from './StatusMessage.jsx'
+import SummaryCards from './SummaryCards.jsx'
+import TransactionForm from './TransactionForm.jsx'
+import TransactionList from './TransactionList.jsx'
 
 // Newest date first. Records on the same day keep the latest one on top.
 function sortNewestFirst(transactions) {
@@ -19,7 +18,8 @@ function sortNewestFirst(transactions) {
   )
 }
 
-export default function App() {
+// Everything a logged-in person sees.
+export default function Dashboard() {
   const [transactions, setTransactions] = useState([])
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState('')
@@ -79,48 +79,43 @@ export default function App() {
     setEditing((current) => (current?._id === id ? null : current))
   }
 
+  if (loading || loadError) {
+    return <StatusMessage loading={loading} error={loadError} onRetry={handleRetry} />
+  }
+
   return (
-    <div className="page">
-      <Header />
-      <main>
-        {loading || loadError ? (
-          <StatusMessage loading={loading} error={loadError} onRetry={handleRetry} />
-        ) : (
-          <>
-            {/* The cards use every record, so filtering never changes the balance. */}
-            <SummaryCards transactions={transactions} />
-            <div className="columns">
-              {/* The key gives the form fresh values when a different record is edited. */}
-              <TransactionForm
-                key={editing?._id ?? 'new'}
-                transaction={editing}
-                onSave={handleSave}
-                onCancel={() => setEditing(null)}
-              />
-              <section className="panel" aria-labelledby="list-heading">
-                <h2 id="list-heading">Transactions</h2>
-                <FilterBar
-                  search={search}
-                  category={category}
-                  onSearchChange={setSearch}
-                  onCategoryChange={setCategory}
-                />
-                <TransactionList
-                  transactions={visibleTransactions}
-                  emptyMessage={
-                    transactions.length === 0
-                      ? 'No transactions yet. Add your first one.'
-                      : 'No transactions match your filters.'
-                  }
-                  editingId={editing?._id}
-                  onEdit={setEditing}
-                  onDelete={handleDelete}
-                />
-              </section>
-            </div>
-          </>
-        )}
-      </main>
-    </div>
+    <>
+      {/* The cards use every record, so filtering never changes the balance. */}
+      <SummaryCards transactions={transactions} />
+      <div className="columns">
+        {/* The key gives the form fresh values when a different record is edited. */}
+        <TransactionForm
+          key={editing?._id ?? 'new'}
+          transaction={editing}
+          onSave={handleSave}
+          onCancel={() => setEditing(null)}
+        />
+        <section className="panel" aria-labelledby="list-heading">
+          <h2 id="list-heading">Transactions</h2>
+          <FilterBar
+            search={search}
+            category={category}
+            onSearchChange={setSearch}
+            onCategoryChange={setCategory}
+          />
+          <TransactionList
+            transactions={visibleTransactions}
+            emptyMessage={
+              transactions.length === 0
+                ? 'No transactions yet. Add your first one.'
+                : 'No transactions match your filters.'
+            }
+            editingId={editing?._id}
+            onEdit={setEditing}
+            onDelete={handleDelete}
+          />
+        </section>
+      </div>
+    </>
   )
 }
