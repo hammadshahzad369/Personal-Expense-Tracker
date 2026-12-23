@@ -3,6 +3,7 @@ import cors from "cors";
 import express from "express";
 import { connectDB } from "./config/db.js";
 import { errorHandler, notFound } from "./middleware/errors.js";
+import transactionRoutes from "./routes/transactionRoutes.js";
 
 const app = express();
 
@@ -16,6 +17,8 @@ app.use(express.json());
 app.get("/", (req, res) => {
   res.json({ message: "Expense Tracker API is running" });
 });
+
+app.use("/api/transactions", transactionRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
