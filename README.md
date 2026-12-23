@@ -2,7 +2,8 @@
 
 A full-stack web app for recording income and expenses and seeing your balance at a glance. Add, edit, delete, search and filter transactions, with everything saved in a cloud database.
 
-> **Status:** in development. The steps below describe the planned project layout, and live links will be added after deployment.
+- **Live app:** https://hammad-expense-tracker.vercel.app
+- **Live API:** https://hammad-expense-tracker-api.vercel.app
 
 ## Features
 
@@ -26,8 +27,19 @@ A full-stack web app for recording income and expenses and seeing your balance a
 ## Project structure
 
 ```
-├── backend/     Express REST API
-└── frontend/    React app
+├── backend/
+│   └── src/
+│       ├── config/        MongoDB connection
+│       ├── controllers/   Logic for each endpoint
+│       ├── middleware/    Id check and error handling
+│       ├── models/        Mongoose schema
+│       ├── routes/        API routes
+│       └── utils/         Request validation
+└── frontend/
+    └── src/
+        ├── api/           Calls to the backend
+        ├── components/    React components
+        └── utils/         Formatting and form validation
 ```
 
 ## Getting started
@@ -48,16 +60,16 @@ cd backend
 npm install
 ```
 
-Create `backend/.env` with these variables, then start the server:
+Copy `.env.example` to `.env`, fill in your own values, then start the server:
 
 | Variable | Description |
 | --- | --- |
 | `PORT` | Local port for the API |
 | `MONGO_URI` | MongoDB Atlas connection string |
-| `CLIENT_URL` | Frontend address allowed by CORS, with no trailing slash |
+| `CLIENT_URL` | Frontend addresses allowed by CORS, separated by commas, with no trailing slash |
 
 ```bash
-node src/index.js
+npm start
 ```
 
 ### 3. Start the frontend
@@ -69,7 +81,7 @@ cd frontend
 npm install
 ```
 
-Create `frontend/.env` with this variable, then start the app:
+Copy `.env.example` to `.env`, then start the app:
 
 | Variable | Description |
 | --- | --- |
