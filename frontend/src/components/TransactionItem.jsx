@@ -4,7 +4,7 @@ import ConfirmDialog from './ConfirmDialog.jsx'
 
 export default function TransactionItem({ transaction, isEditing, onEdit, onDelete }) {
   const [confirming, setConfirming] = useState(false)
-  const { title, amount, category, date, type } = transaction
+  const { _id, title, amount, category, date, type } = transaction
   const isIncome = type === 'Income'
 
   return (
@@ -12,12 +12,12 @@ export default function TransactionItem({ transaction, isEditing, onEdit, onDele
       <div className="item-main">
         <p className="item-title">{title}</p>
         <p className="item-meta">
-          <span>{category}</span>
+          <span className={`tag tag-${category.toLowerCase()}`}>{category}</span>
           <span>{type}</span>
           <time dateTime={toDateInput(date)}>{formatDate(date)}</time>
         </p>
       </div>
-      <p className={isIncome ? 'item-amount income' : 'item-amount'}>
+      <p className={`item-amount ${isIncome ? 'income' : 'expense'}`}>
         {isIncome ? '+' : '−'} {formatMoney(amount)}
       </p>
       <div className="item-actions">
@@ -41,7 +41,7 @@ export default function TransactionItem({ transaction, isEditing, onEdit, onDele
       {confirming && (
         <ConfirmDialog
           title={title}
-          onConfirm={() => onDelete(transaction)}
+          onConfirm={() => onDelete(_id)}
           onClose={() => setConfirming(false)}
         />
       )}

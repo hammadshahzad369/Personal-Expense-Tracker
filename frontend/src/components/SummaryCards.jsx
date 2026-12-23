@@ -6,7 +6,7 @@ function total(transactions, type) {
     .reduce((sum, transaction) => sum + transaction.amount, 0)
 }
 
-// The balance comes first and largest, because it is what people open the app to check.
+// Laid out as a sum: income minus expense equals balance.
 export default function SummaryCards({ transactions }) {
   const income = total(transactions, 'Income')
   const expense = total(transactions, 'Expense')
@@ -14,17 +14,23 @@ export default function SummaryCards({ transactions }) {
 
   return (
     <section className="summary" aria-label="Summary">
-      <div className="summary-balance">
-        <h2>Balance</h2>
-        <p className={balance < 0 ? 'negative' : undefined}>{formatMoney(balance)}</p>
-      </div>
-      <div className="summary-total">
+      <div className="card">
         <h2>Total Income</h2>
         <p className="income">{formatMoney(income)}</p>
       </div>
-      <div className="summary-total">
+      <span className="operator" aria-hidden="true">
+        −
+      </span>
+      <div className="card">
         <h2>Total Expense</h2>
-        <p>{formatMoney(expense)}</p>
+        <p className="expense">{formatMoney(expense)}</p>
+      </div>
+      <span className="operator" aria-hidden="true">
+        =
+      </span>
+      <div className={balance < 0 ? 'card card-balance negative' : 'card card-balance'}>
+        <h2>Balance</h2>
+        <p>{formatMoney(balance)}</p>
       </div>
     </section>
   )
