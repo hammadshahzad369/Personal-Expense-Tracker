@@ -2,8 +2,8 @@
 
 A full-stack web app for recording income and expenses and seeing your balance at a glance. Add, edit, delete, search and filter transactions, with everything saved in a cloud database.
 
-- **Live app:** https://hammad-expense-tracker.vercel.app
-- **Live API:** https://hammad-expense-tracker-api.vercel.app
+- **Live app:** https://frontend-hammad-00e0.vercel.app
+- **Live API:** https://backend-ivory-two-49.vercel.app
 
 ## Features
 
