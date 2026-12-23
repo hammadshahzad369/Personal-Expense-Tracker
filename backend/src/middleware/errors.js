@@ -10,7 +10,12 @@ export function errorHandler(error, req, res, next) {
   if (error.type === "entity.too.large") {
     return res.status(413).json({ message: "Request body is too large" });
   }
+  // Other mistakes in the request, such as a badly encoded address.
+  if (error.status >= 400 && error.status < 500) {
+    return res.status(error.status).json({ message: "Bad request" });
+  }
 
+  // The details go to the server log only, never to the visitor.
   console.error(error);
   res.status(500).json({ message: "Internal server error" });
 }

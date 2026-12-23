@@ -3,9 +3,18 @@ import cors from "cors";
 import express from "express";
 import { connectDB } from "./config/db.js";
 import { errorHandler, notFound } from "./middleware/errors.js";
+import {
+  noStore,
+  requestLimiter,
+  securityHeaders,
+  writeLimiter,
+} from "./middleware/security.js";
 import transactionRoutes from "./routes/transactionRoutes.js";
 
 const app = express();
+
+// Vercel puts the visitor's address in X-Forwarded-For. Nothing else is trusted to.
+if (process.env.VERCEL) app.set("trust proxy", 1);
 
 // CLIENT_URL wins. Without it, allow the local and the live frontend.
 const DEFAULT_CLIENTS =
@@ -14,8 +23,11 @@ const allowedOrigins = (process.env.CLIENT_URL || DEFAULT_CLIENTS)
   .split(",")
   .map((url) => url.trim().replace(/\/+$/, ""));
 
-app.use(cors({ origin: allowedOrigins }));
-app.use(express.json());
+app.use(securityHeaders);
+app.use(cors({ origin: allowedOrigins, methods: ["GET", "POST", "PUT", "DELETE"] }));
+app.use(noStore);
+app.use(requestLimiter, writeLimiter);
+app.use(express.json({ limit: "10kb" }));
 
 app.get("/", (req, res) => {
   res.json({ message: "Expense Tracker API is running" });

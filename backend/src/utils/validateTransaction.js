@@ -14,7 +14,9 @@ export function validateTransaction(body) {
   const { title, amount, category, date, type } = body ?? {};
   const errors = {};
 
-  const cleanTitle = typeof title === "string" ? title.trim() : "";
+  // Line breaks and other invisible control characters become spaces.
+  const cleanTitle =
+    typeof title === "string" ? title.replace(/\p{Cc}/gu, " ").trim() : "";
   if (!cleanTitle) errors.title = "Title is required";
   else if (cleanTitle.length > 100) errors.title = "Title must be 100 characters or less";
 
