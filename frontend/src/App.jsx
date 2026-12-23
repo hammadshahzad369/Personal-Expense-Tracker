@@ -5,8 +5,10 @@ import {
   getTransactions,
   updateTransaction,
 } from './api/transactions.js'
+import FilterBar from './components/FilterBar.jsx'
 import Header from './components/Header.jsx'
 import StatusMessage from './components/StatusMessage.jsx'
+import SummaryCards from './components/SummaryCards.jsx'
 import TransactionForm from './components/TransactionForm.jsx'
 import TransactionList from './components/TransactionList.jsx'
 
@@ -23,6 +25,14 @@ export default function App() {
   const [loadError, setLoadError] = useState('')
   const [attempt, setAttempt] = useState(0)
   const [editing, setEditing] = useState(null)
+  const [search, setSearch] = useState('')
+  const [category, setCategory] = useState('All')
+
+  const visibleTransactions = transactions.filter(
+    (item) =>
+      (category === 'All' || item.category === category) &&
+      item.title.toLowerCase().includes(search.trim().toLowerCase()),
+  )
 
   // Runs when the page opens, and again each time Retry changes the attempt.
   useEffect(() => {
@@ -76,25 +86,39 @@ export default function App() {
         {loading || loadError ? (
           <StatusMessage loading={loading} error={loadError} onRetry={handleRetry} />
         ) : (
-          <div className="columns">
-            {/* The key gives the form fresh values when a different record is edited. */}
-            <TransactionForm
-              key={editing?._id ?? 'new'}
-              transaction={editing}
-              onSave={handleSave}
-              onCancel={() => setEditing(null)}
-            />
-            <section className="panel" aria-labelledby="list-heading">
-              <h2 id="list-heading">Transactions</h2>
-              <TransactionList
-                transactions={transactions}
-                emptyMessage="No transactions yet. Add your first one."
-                editingId={editing?._id}
-                onEdit={setEditing}
-                onDelete={handleDelete}
+          <>
+            {/* The cards use every record, so filtering never changes the balance. */}
+            <SummaryCards transactions={transactions} />
+            <div className="columns">
+              {/* The key gives the form fresh values when a different record is edited. */}
+              <TransactionForm
+                key={editing?._id ?? 'new'}
+                transaction={editing}
+                onSave={handleSave}
+                onCancel={() => setEditing(null)}
               />
-            </section>
-          </div>
+              <section className="panel" aria-labelledby="list-heading">
+                <h2 id="list-heading">Transactions</h2>
+                <FilterBar
+                  search={search}
+                  category={category}
+                  onSearchChange={setSearch}
+                  onCategoryChange={setCategory}
+                />
+                <TransactionList
+                  transactions={visibleTransactions}
+                  emptyMessage={
+                    transactions.length === 0
+                      ? 'No transactions yet. Add your first one.'
+                      : 'No transactions match your filters.'
+                  }
+                  editingId={editing?._id}
+                  onEdit={setEditing}
+                  onDelete={handleDelete}
+                />
+              </section>
+            </div>
+          </>
         )}
       </main>
     </div>
