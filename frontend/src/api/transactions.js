@@ -1,4 +1,9 @@
-const API_URL = `${(import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/+$/, '')}/api/transactions`
+// VITE_API_URL wins. Without it, use the local API in development and the live one in a build.
+const DEFAULT_URL = import.meta.env.DEV
+  ? 'http://localhost:5000'
+  : 'https://backend-ivory-two-49.vercel.app'
+const BASE_URL = (import.meta.env.VITE_API_URL || DEFAULT_URL).trim().replace(/\/+$/, '')
+const API_URL = `${BASE_URL}/api/transactions`
 
 // Sends a request and turns every failure into an Error with a readable message.
 async function request(path = '', options = {}) {

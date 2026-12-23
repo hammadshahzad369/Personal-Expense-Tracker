@@ -7,9 +7,12 @@ import transactionRoutes from "./routes/transactionRoutes.js";
 
 const app = express();
 
-const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
+// CLIENT_URL wins. Without it, allow the local and the live frontend.
+const DEFAULT_CLIENTS =
+  "http://localhost:5173,https://frontend-six-phi-ii2tbpz187.vercel.app";
+const allowedOrigins = (process.env.CLIENT_URL || DEFAULT_CLIENTS)
   .split(",")
-  .map((url) => url.trim());
+  .map((url) => url.trim().replace(/\/+$/, ""));
 
 app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
