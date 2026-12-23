@@ -30,8 +30,15 @@ const limiter = (options) =>
     ...options,
   });
 
-export const requestLimiter = limiter({ limit: 300 });
+// Requests from the web app can reach the API from shared addresses, so the limits
+// by address are high. Logged-in people have their own lower limits below.
+export const addressLimiter = limiter({ limit: 1000 });
+export const authLimiter = limiter({ limit: 100 });
+
+const byUser = (req) => String(req.userId);
+export const requestLimiter = limiter({ limit: 300, keyGenerator: byUser });
 export const writeLimiter = limiter({
   limit: 60,
+  keyGenerator: byUser,
   skip: (req) => ["GET", "HEAD", "OPTIONS"].includes(req.method),
 });
