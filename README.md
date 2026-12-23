@@ -11,8 +11,7 @@ A full-stack web app for recording income and expenses and seeing your balance a
 - Add and edit transactions, with validation in the form and on the server
 - Delete a transaction after a confirmation prompt
 - Search by title and filter by category (Food, Travel, Bills, Other)
-- Balance, Total Income and Total Expense at the top of the page
-- A short confirmation after every add, update and delete
+- Summary cards for Total Income, Total Expense and Balance
 - Loading and error messages, with a retry option
 - Responsive layout for desktop and mobile
 
