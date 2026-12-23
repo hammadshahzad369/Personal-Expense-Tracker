@@ -3,8 +3,12 @@ import cors from "cors";
 import express from "express";
 import { connectDB } from "./config/db.js";
 import { errorHandler, notFound } from "./middleware/errors.js";
-import { addressLimiter, noStore, securityHeaders } from "./middleware/security.js";
-import authRoutes from "./routes/authRoutes.js";
+import {
+  noStore,
+  requestLimiter,
+  securityHeaders,
+  writeLimiter,
+} from "./middleware/security.js";
 import transactionRoutes from "./routes/transactionRoutes.js";
 
 const app = express();
@@ -22,14 +26,13 @@ const allowedOrigins = (process.env.CLIENT_URL || DEFAULT_CLIENTS)
 app.use(securityHeaders);
 app.use(cors({ origin: allowedOrigins, methods: ["GET", "POST", "PUT", "DELETE"] }));
 app.use(noStore);
-app.use(addressLimiter);
+app.use(requestLimiter, writeLimiter);
 app.use(express.json({ limit: "10kb" }));
 
 app.get("/", (req, res) => {
   res.json({ message: "Expense Tracker API is running" });
 });
 
-app.use("/api/auth", authRoutes);
 app.use("/api/transactions", transactionRoutes);
 
 app.use(notFound);
